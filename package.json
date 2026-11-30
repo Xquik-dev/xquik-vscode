@@ -132,7 +132,7 @@
     "ovsx": "1.4.0",
     "oxfmt": "0.78.0",
     "oxlint": "1.93.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "oxlint-tsgolint": "7.0.2006",
     "type-coverage": "2.31.2",
     "typescript": "7.0.2"
   },
