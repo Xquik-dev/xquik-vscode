@@ -129,11 +129,11 @@
     "esbuild": "0.28.2",
     "fast-check": "4.10.2",
     "fflate": "0.8.3",
-    "ovsx": "1.3.0",
-    "oxfmt": "0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
-    "type-coverage": "2.30.4",
+    "ovsx": "1.4.0",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.93.0",
+    "oxlint-tsgolint": "7.0.2006",
+    "type-coverage": "2.31.2",
     "typescript": "7.0.2"
   },
   "overrides": {
