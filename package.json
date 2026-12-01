@@ -137,7 +137,7 @@
     "typescript": "7.0.2"
   },
   "overrides": {
-    "minimatch": "11.0.4",
+    "minimatch": "11.0.9",
     "type-coverage-core": {
       "typescript": "npm:@typescript/typescript6@6.0.2"
     }
