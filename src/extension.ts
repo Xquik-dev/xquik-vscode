@@ -54,7 +54,7 @@ function connectNative({
     readKey: keys.read,
   });
   return [
-    changed,
+    vscode.Disposable.from(changed),
     vscode.lm.registerMcpServerDefinitionProvider('xquik.mcp', {
       ...provider,
       onDidChangeMcpServerDefinitions: changed.event,
