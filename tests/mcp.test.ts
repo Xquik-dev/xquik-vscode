@@ -61,6 +61,7 @@ it.each([
 
 it('detectHost > vscode.cursor.mcp wins over vscode.lm & keeps the Cursor API', (): void => {
   const { mcp } = recordingCursor();
+
   expect(
     detectHost({ cursor: { mcp }, env: { appName: 'Cursor' }, lm: LM }),
   ).toStrictEqual({ kind: 'cursor', mcp });
@@ -68,6 +69,7 @@ it('detectHost > vscode.cursor.mcp wins over vscode.lm & keeps the Cursor API', 
 
 it('detectHost > Windsurf stays manual even with both editor APIs', (): void => {
   const { mcp } = recordingCursor();
+
   expect(
     detectHost({ cursor: { mcp }, env: { appName: 'Windsurf' }, lm: LM }).kind,
   ).toBe('manual');
@@ -96,6 +98,7 @@ it('MCP provider > a provided definition never holds the key', (): void => {
 it('MCP provider > resolving with a key adds the bearer header', async (): Promise<void> => {
   const provider = providerWith(KEY);
   const [provided] = provider.provideMcpServerDefinitions();
+
   expect(
     await provider.resolveMcpServerDefinition(provided ?? { headers: {} }),
   ).toStrictEqual({ headers: { Authorization: 'Bearer xq_test' } });
@@ -104,12 +107,14 @@ it('MCP provider > resolving with a key adds the bearer header', async (): Promi
 it('MCP provider > resolving without a key leaves the definition for OAuth', async (): Promise<void> => {
   const provider = providerWith(NO_KEY);
   const provided = { headers: {} };
+
   expect(await provider.resolveMcpServerDefinition(provided)).toBe(provided);
 });
 
 it('Cursor sync > a key replaces the server with the bearer header', async (): Promise<void> => {
   const { log, mcp } = recordingCursor();
   await syncCursorServer(mcp, KEY);
+
   expect(log).toStrictEqual([
     'xquik',
     {
@@ -125,6 +130,7 @@ it('Cursor sync > a key replaces the server with the bearer header', async (): P
 it('Cursor sync > no key replaces the server without any header', async (): Promise<void> => {
   const { log, mcp } = recordingCursor();
   await syncCursorServer(mcp, NO_KEY);
+
   expect(log).toStrictEqual([
     'xquik',
     { name: 'xquik', server: { headers: {}, url: 'https://xquik.com/mcp' } },
@@ -143,6 +149,7 @@ it('Cursor sync > the new server registers only after the old one has stopped', 
     },
     NO_KEY,
   );
+
   expect(log).toStrictEqual([
     'stopped xquik',
     { name: 'xquik', server: { headers: {}, url: 'https://xquik.com/mcp' } },
