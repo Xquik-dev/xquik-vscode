@@ -71,6 +71,7 @@ function clientAnswering(
 it('client > every request goes to xquik.com with the key & the version', async (): Promise<void> => {
   const { calls, client } = clientAnswering(200, {});
   await client.account(KEY);
+
   expect(calls).toHaveLength(1);
   expect(calls[0]?.url).toBe('https://xquik.com/api/v1/account');
   expect(calls[0]?.init.headers).toStrictEqual({
@@ -83,6 +84,7 @@ it('client > a search asks for 20 posts with the query encoded', async (): Promi
   const { calls, client } = clientAnswering(200, { tweets: [] });
   await client.searchPosts(KEY, 'from:NASA moon & mars');
   const url = new URL(calls[0]?.url ?? '');
+
   expect(`${url.origin}${url.pathname}`).toBe(
     'https://xquik.com/api/v1/x/tweets/search',
   );
@@ -97,6 +99,7 @@ it('client > a search returns its posts & ignores unknown fields', async (): Pro
     next_cursor: '',
     tweets: [POST_BODY],
   });
+
   expect(await client.searchPosts(KEY, 'moon')).toStrictEqual({
     ok: true,
     value: [
@@ -119,6 +122,7 @@ it('client > a post keeps working when X omits its counts, author & link', async
   const { client } = clientAnswering(200, {
     tweets: [{ id: '2', text: 'Hello' }],
   });
+
   expect(await client.searchPosts(KEY, 'moon')).toStrictEqual({
     ok: true,
     value: [{ id: '2', text: 'Hello' }],
@@ -137,12 +141,14 @@ it.each([
   async (input, url): Promise<void> => {
     const { calls, client } = clientAnswering(200, PROFILE_BODY);
     await client.lookUpProfile(KEY, input);
+
     expect(calls[0]?.url).toBe(url);
   },
 );
 
 it('client > a profile accepts null fields & ignores unknown ones', async (): Promise<void> => {
   const { client } = clientAnswering(200, PROFILE_BODY);
+
   expect(await client.lookUpProfile(KEY, 'NASA')).toStrictEqual({
     ok: true,
     value: {
@@ -170,6 +176,7 @@ it.each([
   'client > a %i answer keeps its status & message',
   async (status, error, message): Promise<void> => {
     const { client } = clientAnswering(status, { error, message, reason: 'x' });
+
     expect(await client.account(KEY)).toStrictEqual({
       message,
       ok: false,
@@ -187,6 +194,7 @@ it.each([
   async (_name, status, body): Promise<void> => {
     const { fetch } = answering(status, body);
     const result = await createClient({ fetch, version: '0.1.0' }).account(KEY);
+
     expect(result).toStrictEqual({
       message: 'Xquik could not answer right now. Try again in a minute.',
       ok: false,
@@ -203,6 +211,7 @@ it.each([
   async (_name, body): Promise<void> => {
     const { fetch } = answering(200, body);
     const client = createClient({ fetch, version: '0.1.0' });
+
     expect(await client.searchPosts(KEY, 'moon')).toStrictEqual({
       message:
         'Xquik sent an answer this version cannot read. Update the extension, then try again.',
@@ -219,6 +228,7 @@ it('client > a network failure becomes status 0 with a next step', async (): Pro
     },
     version: '0.1.0',
   });
+
   expect(await client.account(KEY)).toStrictEqual({
     message: 'Could not reach Xquik. Check your connection, then try again.',
     ok: false,

@@ -49,6 +49,7 @@ it('parseApiKey > a value without the xq_ prefix is no key', (): void => {
   fc.assert(
     fc.property(fc.string(), (value) => {
       fc.pre(!/^\s*(?:Bearer\s+)?xq_/iu.test(value));
+
       expect(parseApiKey(value)).toBeUndefined();
     }),
   );
@@ -76,11 +77,13 @@ it.each([[''], ['xq_'], ['Bearer '], ['Bearer xq_']])(
 
 it('parseApiKey > a missing value is no key', (): void => {
   const missing = new Map<string, string>().get('missing');
+
   expect(parseApiKey(missing)).toBeUndefined();
 });
 
 it('ApiKey > a plain string is not a key until it is parsed', (): void => {
   const plainIsKey: 'xq_plain' extends ApiKey ? true : false = false;
+
   expect(plainIsKey).toBe(false);
   expect<string | undefined>(parseApiKey('xq_plain')).toBe('xq_plain');
 });
@@ -88,12 +91,16 @@ it('ApiKey > a plain string is not a key until it is parsed', (): void => {
 it('key store > a written key reads back & clearing removes it', async (): Promise<void> => {
   const keys = createKeyStore(memorySecrets());
   await keys.write(API_KEY.parse('xq_stored'));
+
   expect<string | undefined>(await keys.read()).toBe('xq_stored');
+
   await keys.clear();
+
   expect(await keys.read()).toBeUndefined();
 });
 
 it('key store > a stored value that is no key reads as no key', async (): Promise<void> => {
   const secrets = memorySecrets({ 'xquik.apiKey': 'not a key' });
+
   expect(await createKeyStore(secrets).read()).toBeUndefined();
 });

@@ -52,6 +52,7 @@ it.each(texts)('vsix > %s holds no real-looking key', (_path, text): void => {
 
 it('vsix > the icon is at least 128 px on each side', (): void => {
   const header = Buffer.from(entries['extension/media/icon.png'] ?? []);
+
   expect(header.readUInt32BE(16)).toBeGreaterThanOrEqual(128);
   expect(header.readUInt32BE(20)).toBeGreaterThanOrEqual(128);
 });
@@ -60,5 +61,6 @@ it('vsix > the packed homepage is exactly the site root', (): void => {
   const [, manifest = ''] =
     texts.find(([path]): boolean => path === 'extension/package.json') ?? [];
   const packed = MANIFEST.parse(JSON.parse(manifest));
+
   expect(packed.homepage).toBe('https://xquik.com');
 });

@@ -19,6 +19,7 @@ it('renderPosts > a post shows its author, text, counts, date & link', (): void 
       viewCount: 1_000_000,
     },
   ]);
+
   expect(markdown).toBe(
     [
       '# X posts for `from:NASA`',
@@ -48,6 +49,7 @@ it('renderPosts > a count of 0 stays visible & null counts drop out', (): void =
   const markdown = renderPosts('moon', [
     { id: '3', likeCount: 0, text: 'Quiet', viewCount: null },
   ]);
+
   expect(markdown).toContain('\n\n0 likes\n\n');
   expect(markdown).not.toContain('views');
 });
@@ -56,6 +58,7 @@ it('renderPosts > an ISO date renders like a live X date', (): void => {
   const markdown = renderPosts('moon', [
     { createdAt: '2025-01-15T12:00:00Z', id: '4', text: 'Dated' },
   ]);
+
   expect(markdown).toContain('Posted 2025-01-15 12:00 UTC');
 });
 
@@ -63,6 +66,7 @@ it('renderPosts > a date that cannot be parsed stays as X sent it', (): void => 
   const markdown = renderPosts('moon', [
     { createdAt: 'yesterday', id: '5', text: 'Dated' },
   ]);
+
   expect(markdown).toContain('Posted yesterday');
 });
 
@@ -71,6 +75,7 @@ it('renderPosts > several posts keep their order under a total', (): void => {
     { id: '6', text: 'First' },
     { id: '7', text: 'Second' },
   ]);
+
   expect(markdown).toContain('\n\n2 posts\n\n');
   expect(markdown.indexOf('First')).toBeLessThan(markdown.indexOf('Second'));
 });
@@ -89,6 +94,7 @@ it('renderProfile > a full profile shows its bio, counts, details & link', (): v
     url: 'http://www.nasa.gov/',
     username: 'NASA',
   });
+
   expect(markdown).toBe(
     [
       '# NASA (@NASA)',
