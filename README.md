@@ -1,4 +1,4 @@
-# MCP X (Twitter) extension for VSCode, Cursor & Windsurf by Xquik
+# MCP X (Twitter) Extension for VSCode, Cursor & Windsurf by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -8,8 +8,7 @@ This extension connects your editor to Xquik MCP.
 Use this MCP X (Twitter) VSCode extension to search tweets and posts.
 Look up profiles and add the hosted X (Twitter) MCP server.
 
-Xquik is the world's fastest, cheapest X (Twitter) data API.
-It delivers the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
