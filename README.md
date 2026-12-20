@@ -1,13 +1,15 @@
-# MCP X (Twitter) Extension for VSCode, Cursor & Windsurf by Xquik
+# MCP X (Twitter) extension for VSCode, Cursor & Windsurf by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This extension connects your editor to Xquik MCP.
 
-Use this MCP X (Twitter) VSCode extension by Xquik to search from your editor.
-It also looks up profiles and adds the hosted Xquik MCP server.
+Use this MCP X (Twitter) VSCode extension to search tweets and posts.
+Look up profiles and add the hosted X (Twitter) MCP server.
 
-Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X (Twitter) data.
+Xquik is the world's fastest, cheapest X (Twitter) data API.
+It delivers the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -42,7 +44,7 @@ windsurf --install-extension dist/xquik-*.vsix
 
 You can also select **Install from VSIX** in the Extensions view menu.
 
-## Sign in
+## Sign in with your Xquik API key
 
 1. Copy an API key from [your account page](https://dashboard.xquik.com/en/account?tab=api-keys).
 2. Open the Command Palette.
@@ -51,7 +53,7 @@ You can also select **Install from VSIX** in the Extensions view menu.
 
 A command that needs a key asks you to sign in first.
 
-## Search X (Twitter) posts
+## Search X (Twitter) tweets and posts
 
 Run `Search X Posts` from the Xquik category.
 Type a query such as `from:NASA`.
@@ -89,19 +91,21 @@ Your AI assistant reads X (Twitter) data through it.
 
 ![The Xquik MCP server in the editor](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/mcp-server.png)
 
-### VS Code & VSCodium
+### Add the MCP server in VS Code
 
-The extension adds the server for you.
+The extension adds the server for you in VS Code & VSCodium.
 Start it from the MCP server list.
 
 The server uses your API key after you sign in.
 Restart the server after you sign in or out.
 
+### Enable AI features in VSCodium
+
 VSCodium hides MCP servers until you turn on AI features.
 After you sign in, select **Turn On AI Features**.
 You can also set `chat.disableAIFeatures` to `false` in Settings.
 
-### Cursor
+### Add the MCP server in Cursor
 
 The extension adds the server for you.
 Open Cursor Settings, then Tools & MCP, to see it.
@@ -109,7 +113,7 @@ Open Cursor Settings, then Tools & MCP, to see it.
 The server uses your API key after you sign in.
 Signing in or out updates the server.
 
-### Windsurf
+### Add the MCP server in Windsurf
 
 1. Run `Copy MCP Config` from the Xquik category.
 2. Open `mcp_config.json` from the Cascade MCP menu.
@@ -167,8 +171,8 @@ Private reads & account actions need a connected X (Twitter) account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs its own REST API.
-The extension calls that API, not the official X (Twitter) API.
+No. Xquik runs an independent X (Twitter) API alternative.
+This VS Code extension calls Xquik's REST API, not the official API.
 
 ## More Xquik tools
 
