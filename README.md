@@ -6,7 +6,7 @@
 This MCP VSCode extension connects your editor to Xquik's X (Twitter) MCP server.
 
 Use this MCP X (Twitter) VSCode extension for X (Twitter) search and tweet lookup.
-Scrape tweets, search tweets, inspect profiles and add the hosted X (Twitter) MCP server.
+Search tweets, look up profiles and add the hosted X (Twitter) MCP server.
 
 Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -87,7 +87,7 @@ The X (Twitter) profile opens in a Markdown tab.
 
 The hosted X (Twitter) MCP server URL is `https://xquik.com/mcp`.
 It works with VS Code MCP servers, Cursor & Windsurf.
-Your AI assistant reads X (Twitter) data with this X (Twitter) scraper.
+Your AI assistant reads X (Twitter) data with this X (Twitter) data API.
 
 ![The Xquik MCP server in the editor](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/mcp-server.png)
 
