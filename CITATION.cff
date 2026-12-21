@@ -3,8 +3,9 @@ message: Cite Xquik Twitter MCP for VS Code using this metadata.
 title: Xquik X (Twitter) MCP Extension for VS Code
 type: software
 abstract: >-
-  Twitter MCP server extension for VSCode, Cursor & Windsurf by Xquik.
-  Connect the hosted X MCP server & X (Twitter) data API to editor agents.
+  Twitter MCP server extension for VSCode, Cursor & Windsurf by Xquik from
+  $0.00015 per result. Connect the hosted X MCP server & X (Twitter) data API
+  to search posts and tweets in editor agents. Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
