@@ -3,10 +3,10 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This extension connects your editor to Xquik MCP.
+This MCP VSCode extension connects your editor to Xquik's X (Twitter) MCP server.
 
-Use this MCP X (Twitter) VSCode extension to search tweets and posts.
-Look up profiles and add the hosted X (Twitter) MCP server.
+Use this MCP X (Twitter) VSCode extension for X (Twitter) search and tweet lookup.
+Search tweets, look up profiles and add the hosted X (Twitter) MCP server.
 
 Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -45,7 +45,7 @@ You can also select **Install from VSIX** in the Extensions view menu.
 
 ## Sign in with your Xquik API key
 
-1. Copy an API key from [your account page](https://dashboard.xquik.com/en/account?tab=api-keys).
+1. Copy an Xquik API key from [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 2. Open the Command Palette.
 3. Run `Sign In With API Key` from the Xquik category.
 4. Paste your key.
@@ -55,8 +55,8 @@ A command that needs a key asks you to sign in first.
 ## Search X (Twitter) tweets and posts
 
 Run `Search X Posts` from the Xquik category.
-Type a query such as `from:NASA`.
-The tweets open in a Markdown tab.
+Type a query such as `from:NASA` to search tweets by date or keyword.
+Run X (Twitter) search without an X account in a Markdown tab.
 
 ![Search results for X (Twitter) posts in a Markdown tab](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/search-posts.png)
 
@@ -76,24 +76,25 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 <!-- trust:end -->
 
-## Look up an X (Twitter) profile
+## Open an X (Twitter) profile viewer in VS Code
 
 Run `Look Up X Profile` with a username or profile link.
-The profile opens in a Markdown tab.
+The X (Twitter) profile opens in a Markdown tab.
 
 ![An X (Twitter) profile in a Markdown tab](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/look-up-profile.png)
 
 ## Use the X (Twitter) MCP server
 
-The hosted server URL is `https://xquik.com/mcp`.
-Your AI assistant reads X (Twitter) data through it.
+The hosted X (Twitter) MCP server URL is `https://xquik.com/mcp`.
+It works with VS Code MCP servers, Cursor & Windsurf.
+Your AI assistant reads X (Twitter) data with this X (Twitter) data API.
 
 ![The Xquik MCP server in the editor](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/mcp-server.png)
 
-### Add the MCP server in VS Code
+### Add MCP server to VSCode
 
-The extension adds the server for you in VS Code & VSCodium.
-Start it from the MCP server list.
+The extension registers the server for you in VS Code & VSCodium.
+Start it from the VS Code MCP servers list.
 
 The server uses your API key after you sign in.
 Restart the server after you sign in or out.
@@ -143,17 +144,17 @@ A keybinding can skip their prompt with `args`.
 { "key": "ctrl+alt+x", "command": "xquik.searchPosts", "args": "from:NASA" }
 ```
 
-## Prices
+## X (Twitter) API pricing
 
-Pay-as-you-go reads cost $0.00015 per post and per profile.
-[Monthly plans](https://xquik.com) cost up to 20% less.
+Pay-as-you-go X (Twitter) API pricing costs $0.00015 per post and per profile.
+[Monthly plans](https://docs.xquik.com/guides/billing) cost up to 20% less.
 
 ## Limits
 
-- A search or profile lookup needs an API key and credits.
+- A search or profile lookup needs an Xquik API key and credits.
 - A search opens up to 20 posts.
-- The commands only read X (Twitter) data. They never post, like or follow.
-- The MCP server can also act through X (Twitter) accounts you connect on xquik.com.
+- The editor commands only read public X (Twitter) data. They never post, like or follow.
+- Connected X (Twitter) accounts serve only MCP writes & private endpoints, never public reads.
 
 ## Privacy
 
@@ -163,10 +164,15 @@ Pay-as-you-go reads cost $0.00015 per post and per profile.
 
 ## Questions
 
+### How to use MCP server in VSCode?
+
+Install the `.vsix` package and sign in with your Xquik API key.
+The extension adds `https://xquik.com/mcp` to VS Code MCP servers automatically.
+
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+No. Public reads run on Xquik's infrastructure with only an Xquik API key.
+Connected X (Twitter) accounts serve only writes & private endpoints, never public reads.
 
 ### Is this the official X (Twitter) API?
 
