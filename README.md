@@ -46,7 +46,7 @@ You can also select **Install from VSIX** in the Extensions view menu.
 
 ## Sign in with your X (Twitter) API key
 
-1. Create an X (Twitter) API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
+1. Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and create an X (Twitter) API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 2. Open the Command Palette.
 3. Run `Sign In With API Key` from the Xquik category.
 4. Paste your Xquik API key.
@@ -92,7 +92,7 @@ The X (Twitter) profile opens in a Markdown tab with bio & follower counts.
 
 The hosted X (Twitter) MCP server URL is `https://xquik.com/mcp`.
 It works with VS Code MCP servers, GitHub Copilot, Cursor & Windsurf.
-Code Mode loads 4 tools (`docs`, `search`, `execute` & `whoami`) in about 2,000 tokens.
+Code Mode loads 4 tools, `docs`, `search`, `execute` & `whoami`, in about 2,000 tokens.
 Connect `https://xquik.com/mcp?codemode=false` when your client needs native MCP tools.
 Your AI assistant reads X (Twitter) timelines, trends, replies & X (Twitter) data.
 
@@ -160,6 +160,12 @@ Monthly plans cost up to 20% less, and unused credits carry over.
 Empty filtered searches cost nothing.
 Top up or pick a plan on the [billing page](https://dashboard.xquik.com/en/billing).
 
+## Accountless REST access
+
+Need accountless REST access outside the editor?
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup, at $0.00015 per result.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+
 ## X (Twitter) API rate limits & scope
 
 - Standard X (Twitter) API rate limits allow 500 reads per second.
@@ -214,5 +220,6 @@ This VS Code extension calls Xquik's X (Twitter) REST API, not the official API.
 - X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X (Twitter) API](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

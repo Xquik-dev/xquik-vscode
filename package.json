@@ -1,7 +1,7 @@
 {
   "name": "xquik",
   "displayName": "Xquik X (Twitter) Data API & MCP",
-  "description": "Search tweets & X (Twitter) posts, look up profiles & add Xquik's MCP server. Not affiliated with X Corp.",
+  "description": "Search tweets & X (Twitter) posts, look up profiles & add Xquik's MCP server from $0.00015 per result. Not affiliated with X Corp.",
   "version": "0.1.0",
   "publisher": "xquik",
   "license": "MIT",
@@ -42,6 +42,11 @@
     "cursor",
     "windsurf",
     "vscodium",
+    "x-data-api",
+    "twitter-data-api",
+    "pay-per-use",
+    "guest-wallets",
+    "mpp",
     "xquik"
   ],
   "engines": {
