@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: Cite Xquik Twitter MCP for VS Code using this metadata.
-title: Xquik Twitter MCP for VS Code
+title: Xquik X (Twitter) MCP Extension for VS Code
 type: software
 abstract: >-
   Twitter MCP server extension for VSCode, Cursor & Windsurf by Xquik.
@@ -19,3 +19,4 @@ keywords:
   - VS Code extension
   - Cursor
   - Windsurf
+  - X (Twitter) data API
