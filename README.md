@@ -43,7 +43,7 @@ windsurf --install-extension dist/xquik-*.vsix
 
 You can also select **Install from VSIX** in the Extensions view menu.
 
-## Sign in with your X (Twitter) API key
+## Sign in with your Xquik API key
 
 1. Copy an Xquik API key from [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 2. Open the Command Palette.
@@ -154,7 +154,7 @@ Pay-as-you-go X (Twitter) API pricing costs $0.00015 per post and per profile.
 - A search or profile lookup needs an Xquik API key and credits.
 - A search opens up to 20 posts.
 - The editor commands only read public X (Twitter) data. They never post, like or follow.
-- Connected X (Twitter) accounts serve only MCP posting & write actions, never public reads.
+- Connected X (Twitter) accounts serve only MCP writes & private endpoints, never public reads.
 
 ## Privacy
 
@@ -172,7 +172,7 @@ The extension adds `https://xquik.com/mcp` to VS Code MCP servers automatically.
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads run on Xquik's infrastructure with only an Xquik API key.
-Connected X (Twitter) accounts serve only posting & write actions, never public reads.
+Connected X (Twitter) accounts serve only writes & private endpoints, never public reads.
 
 ### Is this the official X (Twitter) API?
 
