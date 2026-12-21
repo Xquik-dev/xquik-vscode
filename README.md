@@ -206,6 +206,14 @@ Use Guest Wallets or an account API key for search and timelines, and follow the
 - Your key goes only to xquik.com.
 - The extension sends no telemetry.
 
+## Migrate from TwitterAPI.io
+
+TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
+Replace TwitterAPI.io editor workflows with `Search X Posts`, `Look Up X Profile`, and the hosted `https://xquik.com/mcp` server.
+Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Empty calls, retries, failed requests, and filtered rows cost 0 credits.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
+
 ## Questions
 
 ### How to use MCP server in VSCode?
