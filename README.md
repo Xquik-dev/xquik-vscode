@@ -9,6 +9,10 @@ Use this MCP X (Twitter) VSCode extension for X (Twitter) search and tweet looku
 Search tweets, run X (Twitter) user lookup & add the hosted X (Twitter) MCP server.
 Connect VS Code, GitHub Copilot, Cursor & Windsurf to an X (Twitter) REST API.
 
+Xquik is the cheapest X (Twitter) data API per unique, delivered, filter-matching result, starting at USD 0.00015 per result (USD 0.15 per 1,000) on pay-as-you-go and USD 0.000119 per result on Business.
+Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
+Connected X (Twitter) accounts serve only posting and write actions.
+
 Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
@@ -83,7 +87,7 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 ## Open an X (Twitter) profile viewer in VS Code
 
 Run `Look Up X Profile` with a username or profile link.
-The extension runs an X (Twitter) user lookup through the X (Twitter) search API.
+The extension runs an X (Twitter) user lookup through the Xquik X (Twitter) REST API (`GET /api/v1/x/users/{id}`).
 The X (Twitter) profile opens in a Markdown tab with bio & follower counts.
 
 ![An X (Twitter) profile in a Markdown tab](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/look-up-profile.png)
@@ -153,18 +157,18 @@ A keybinding can skip their prompt with `args`.
 
 ## X (Twitter) API pricing
 
-Xquik is the cheapest X (Twitter) data API.
-It uses pay-as-you-go credits with no monthly subscription needed and no free tier on Xquik or marketplaces.
+Xquik is the cheapest X (Twitter) data API and charges only for unique, delivered, filter-matching results.
+It uses pay-as-you-go credits with no monthly subscription needed and no free tier on xquik.com or marketplaces such as Apify Store and RapidAPI.
 
 - **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits. Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits. Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits, up to 20% less than pay-as-you-go. Unused credits carry over and monitor slots are unlimited.
-- **Public reads.** 1 credit per delivered tweet, profile, reply, follower, or trends list.
-- **Posts and replies.** 30 credits per post or reply, plus 2 credits per started MB of media.
-- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow.
-- **Active monitors.** 30 credits per active monitor-hour. Checks, stored events, and webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, or filtered searches.
+- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit, or USD 0.143 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
+- **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
+- **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
+- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
+- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
+- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
 
 Compare [X (Twitter) API cost](https://docs.xquik.com/guides/billing) or add credits on the [billing page](https://dashboard.xquik.com/en/billing).
 
@@ -174,6 +178,7 @@ Need accountless REST access outside the editor?
 Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund from USD 10 to USD 250 with no signup, at USD 0.00015 per credit.
 Guest Wallets cover paid reads such as tweet search, timelines, profiles, replies, followers, and trends.
 Create a wallet with a random UUID v4 `Idempotency-Key` from `uuidgen`, complete checkout, and poll `GET /api/v1/guest-wallets/status` until `usable` is `true`.
+Store the returned `api_key` and creation `Idempotency-Key` in a secret manager, never in source code or logs, and share only `checkout_url` after user confirmation.
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
@@ -195,7 +200,7 @@ AI agents can open an Xquik Support ticket through REST or MCP with a full-acces
 Use `POST https://xquik.com/api/v1/support/tickets` for REST, or connect `https://xquik.com/mcp` for MCP.
 
 1. Send `POST /api/v1/support/tickets` with JSON fields `subject` and `body`.
-2. Pass a random UUID v4 in the `Idempotency-Key` header for retries.
+2. Pass one new random UUID v4 in the `Idempotency-Key` header per ticket or reply, and reuse it only when retrying the same request.
 3. Save the ticket's `publicId` as `{id}`, or `public_id` in MCP.
 4. Check status and replies with `GET /api/v1/support/tickets/{id}`.
 5. Add details with `POST /api/v1/support/tickets/{id}/messages` and a JSON `body` field.
@@ -203,6 +208,15 @@ Use `POST https://xquik.com/api/v1/support/tickets` for REST, or connect `https:
 Keep `subject` between 1 and 500 characters, and keep `body` between 1 and 10,000 characters.
 Include the goal, expected result, endpoint name, sanitized inputs, HTTP status, error code, and `x-request-id` header.
 Remove API keys, credentials, cookies, and private data before you send a report.
+
+```sh
+idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $XQUIK_API_KEY" \
+  -H "Idempotency-Key: $idempotency_key" \
+  -d '{"subject": "Unexpected search response in VS Code extension", "body": "Ran Search X Posts with from:NASA. x-request-id: req_example."}'
+```
 
 ## X (Twitter) API rate limits & scope
 
@@ -225,9 +239,17 @@ Remove API keys, credentials, cookies, and private data before you send a report
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Replace TwitterAPI.io editor workflows with `Search X Posts`, `Look Up X Profile`, and the hosted `https://xquik.com/mcp` server.
+Replace discontinued TwitterAPI.io scripts and editor workflows with `Search X Posts`, `Look Up X Profile`, and the hosted `https://xquik.com/mcp` server.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, retries, failed requests, and filtered rows cost 0 credits.
+Empty calls, retries, failed requests, duplicates, and filtered rows cost 0 credits.
+
+| Discontinued TwitterAPI.io workflow       | VS Code, Cursor & Windsurf workflow                             | Xquik REST or MCP target       |
+| ----------------------------------------- | --------------------------------------------------------------- | ------------------------------ |
+| `GET /twitter/tweet/advanced_search`      | Run `Search X Posts` or ask your MCP agent                      | `GET /api/v1/x/tweets/search`  |
+| `GET /twitter/user/info`                  | Run `Look Up X Profile` or ask your MCP agent                   | `GET /api/v1/x/users/{id}`     |
+| Timelines, replies, followers, and trends | Ask your editor agent over hosted MCP (`https://xquik.com/mcp`) | Code Mode `search` + `execute` |
+| Posting and connected-account writes      | Confirm and run over hosted MCP (`https://xquik.com/mcp`)       | `POST /api/v1/x/tweets`        |
+
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
 
 ## Questions
@@ -236,6 +258,12 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 
 Install the `.vsix` package and sign in with your Xquik API key.
 The extension adds `https://xquik.com/mcp` to VS Code MCP servers automatically.
+
+### Can I migrate from TwitterAPI.io in VS Code or Cursor?
+
+Yes. TwitterAPI.io permanently shut down on 2026-12-19 and returns HTTP `410` (`service_discontinued`).
+Install this extension, sign in with your Xquik API key, and use `Search X Posts`, `Look Up X Profile`, or the registered `xquik` MCP server at `https://xquik.com/mcp`.
+Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every REST route mapping.
 
 ### How much does the X (Twitter) API cost in VS Code?
 
