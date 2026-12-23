@@ -12,7 +12,7 @@ bin/check-local
 
 ## Release with GitHub Actions
 
-Before you enable GitHub Actions for releases, create the `marketplace` environment. Set `kriptoburak` as its only required reviewer. Turn off the option that lets administrators bypass review. Allow deployments only from tags that match `v*`.
+Before you enable GitHub Actions for releases, create the `marketplace` environment. Set `burak-bayir` as its only required reviewer. Turn off the option that lets administrators bypass review. Allow deployments only from tags that match `v*`.
 
 Add `VSCE_PAT` for the Visual Studio Marketplace publisher `xquik` and `OVSX_PAT` for the Open VSX namespace `xquik` as secrets in `marketplace`. The workflow uploads the same VSIX to both registries.
 
