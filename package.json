@@ -137,7 +137,7 @@
     "fast-check": "4.11.0",
     "fflate": "0.8.3",
     "ovsx": "1.4.0",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.83.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "type-coverage": "2.31.2",
