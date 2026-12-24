@@ -8,6 +8,8 @@ import type { ApiKey } from './apiKey';
 const BASE_URL = 'https://xquik.com/api/v1';
 const SEARCH_LIMIT = 20;
 const TIMEOUT_MS = 30_000;
+const BAD_REQUEST = 400;
+const USERNAME_MESSAGE = 'Enter an X username or profile link.';
 const UNREACHABLE_MESSAGE =
   'Could not reach Xquik. Check your connection, then try again.';
 const UNREADABLE_MESSAGE =
@@ -125,8 +127,12 @@ function createClient({ fetch, version }: ClientDeps): XquikClient {
     lookUpProfile: async (
       key: ApiKey,
       input: string,
-    ): Promise<ApiResult<Profile>> =>
-      request(key, `/x/users/${encodeURIComponent(input.trim())}`, PROFILE),
+    ): Promise<ApiResult<Profile>> => {
+      const username = encodeURIComponent(input.trim());
+      if (/^\.{0,2}$/u.test(username))
+        return failure(BAD_REQUEST, USERNAME_MESSAGE);
+      return request(key, `/x/users/${username}`, PROFILE);
+    },
     searchPosts: async (
       key: ApiKey,
       query: string,
