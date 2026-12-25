@@ -146,6 +146,20 @@ it.each([
   },
 );
 
+it.each(['', ' . ', '..'])(
+  'client > a profile lookup checks the username %j before it calls the API',
+  async (input): Promise<void> => {
+    const { calls, client } = clientAnswering(200, PROFILE_BODY);
+
+    expect(await client.lookUpProfile(KEY, input)).toStrictEqual({
+      message: 'Enter an X username or profile link.',
+      ok: false,
+      status: 400,
+    });
+    expect(calls).toStrictEqual([]);
+  },
+);
+
 it('client > a profile accepts null fields & ignores unknown ones', async (): Promise<void> => {
   const { client } = clientAnswering(200, PROFILE_BODY);
 
