@@ -9,7 +9,7 @@ Use this MCP X (Twitter) VSCode extension for X (Twitter) search and tweet looku
 Search tweets, run X (Twitter) user lookup & add the hosted X (Twitter) MCP server.
 Connect VS Code, GitHub Copilot, Cursor & Windsurf to an X (Twitter) REST API.
 
-Xquik is the cheapest X (Twitter) data API per unique, delivered, filter-matching result, starting at USD 0.00015 per result (USD 0.15 per 1,000) on pay-as-you-go and USD 0.000119 per result on Business.
+Xquik is the cheapest X (Twitter) data API per unique, delivered, filter-matching result, starting at USD 0.00015 per result on pay-as-you-go and USD 0.00012 per result on Business.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
 Connected X (Twitter) accounts serve only posting and write actions.
 
@@ -20,7 +20,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -160,10 +160,10 @@ A keybinding can skip their prompt with `args`.
 Xquik is the cheapest X (Twitter) data API and charges only for unique, delivered, filter-matching results.
 It uses pay-as-you-go credits with no monthly subscription needed and no free tier on xquik.com or marketplaces such as Apify Store and RapidAPI.
 
-- **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit, or USD 0.143 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
+- **Pay-as-you-go.** USD 0.00015 per credit. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
+- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit). Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit). Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
 - **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
