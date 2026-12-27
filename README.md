@@ -1,4 +1,4 @@
-# MCP X (Twitter) Extension for VSCode, Cursor & Windsurf by Xquik
+# MCP X (Twitter) extension for VSCode, Cursor, and Windsurf by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -6,10 +6,11 @@
 This MCP VSCode extension connects your editor to Xquik's X (Twitter) MCP server.
 
 Use this MCP X (Twitter) VSCode extension for X (Twitter) search and tweet lookup.
-Search tweets, run X (Twitter) user lookup & add the hosted X (Twitter) MCP server.
-Connect VS Code, GitHub Copilot, Cursor & Windsurf to an X (Twitter) REST API.
+Search tweets, run X (Twitter) user lookup, and add the hosted X (Twitter) MCP server.
+Connect VS Code, GitHub Copilot, Cursor, and Windsurf to an X (Twitter) REST API.
 
-Xquik is the cheapest X (Twitter) data API per unique, delivered, filter-matching result, starting at USD 0.00015 per result on pay-as-you-go and USD 0.00012 per result on Business.
+Xquik is the cheapest X (Twitter) data API per unique, delivered, filter-matching result.
+Pay-as-you-go top-ups start at USD 0.00015 per result, and Business plans drop the rate to USD 0.00012 per result.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
 Connected X (Twitter) accounts serve only posting and write actions.
 
@@ -38,7 +39,7 @@ npm run package
 code --install-extension dist/xquik-*.vsix
 ```
 
-VSCodium, Cursor & Windsurf use their own command in place of `code`.
+VSCodium, Cursor, and Windsurf use their own command in place of `code`.
 
 ```sh
 codium --install-extension dist/xquik-*.vsix
@@ -88,23 +89,23 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 Run `Look Up X Profile` with a username or profile link.
 The extension runs an X (Twitter) user lookup through the Xquik X (Twitter) REST API (`GET /api/v1/x/users/{id}`).
-The X (Twitter) profile opens in a Markdown tab with bio & follower counts.
+The X (Twitter) profile opens in a Markdown tab with bio and follower counts.
 
 ![An X (Twitter) profile in a Markdown tab](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/look-up-profile.png)
 
 ## Use the X (Twitter) MCP server
 
 The hosted X (Twitter) MCP server URL is `https://xquik.com/mcp`.
-It works with VS Code MCP servers, GitHub Copilot, Cursor & Windsurf.
-Code Mode loads 4 tools, `docs`, `search`, `execute` & `whoami`, in about 2,000 tokens.
+It works with VS Code MCP servers, GitHub Copilot, Cursor, and Windsurf.
+Code Mode loads 4 tools, `docs`, `search`, `execute`, and `whoami`, in about 2,000 tokens.
 Connect `https://xquik.com/mcp?codemode=false` when your client needs native MCP tools.
-Your AI assistant reads X (Twitter) timelines, trends, replies & X (Twitter) data.
+Your AI assistant reads X (Twitter) timelines, trends, replies, and X (Twitter) data.
 
 ![The Xquik MCP server in the editor](https://raw.githubusercontent.com/Xquik-dev/xquik-vscode/main/media/screenshots/mcp-server.png)
 
 ### Add MCP server to VSCode
 
-The extension registers MCP servers in VS Code & VSCodium automatically.
+The extension registers MCP servers in VS Code and VSCodium automatically.
 Start `xquik` from the VS Code MCP servers list.
 
 The X (Twitter) MCP server uses your Xquik API key after you sign in.
@@ -148,7 +149,7 @@ Cascade runs Xquik OAuth when you enable the server.
 | `Look Up X Profile`    | Opens a profile in a Markdown tab.                                 |
 | `Copy MCP Config`      | Copies the server config. It appears only in editors that need it. |
 
-`Search X Posts` & `Look Up X Profile` take 1 optional text argument.
+`Search X Posts` and `Look Up X Profile` take 1 optional text argument.
 A keybinding can skip their prompt with `args`.
 
 ```json
@@ -164,11 +165,11 @@ It uses pay-as-you-go credits with no monthly subscription needed and no free ti
 - **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit). Unused credits carry over and monitor slots are unlimited.
 - **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit). Unused credits carry over and monitor slots are unlimited.
 - **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
-- **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
+- **Public reads.** 1 credit per delivered tweet, post, profile, reply, or follower, and 1 credit per request for trend reads. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
 - **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
+- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
 
 Compare [X (Twitter) API cost](https://docs.xquik.com/guides/billing) or add credits on the [billing page](https://dashboard.xquik.com/en/billing).
 
@@ -189,7 +190,8 @@ curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
 ```
 
 Direct MPP HTTP 402 with Tempo USDC covers only the 21 fixed-price single-lookup GET routes in Xquik's OpenAPI spec.
-Those 21 routes cover single tweet, tweet embed, tweet translation, user profile, follow check, X Article at USD 0.00075, trends and its `/trends` alias, community info and analytics, list info, broadcast, Space and Space replay, and 7 sports routes.
+Those 21 routes cover single tweets, tweet embeds, tweet translations, user profiles, follow checks, X Articles at USD 0.00075, trends, and the `/trends` alias.
+They also cover community info, community analytics, list info, broadcasts, Spaces, Space replays, and 7 sports routes.
 The 20 non-article MPP routes cost USD 0.00015 each.
 Direct MPP does not cover tweet search or timelines.
 Use Guest Wallets or an account API key for search and timelines, and follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for the 21 direct MPP routes.
@@ -218,7 +220,7 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
   -d '{"subject": "Unexpected search response in VS Code extension", "body": "Ran Search X Posts with from:NASA. x-request-id: req_example."}'
 ```
 
-## X (Twitter) API rate limits & scope
+## X (Twitter) API rate limits and scope
 
 - Standard X (Twitter) API rate limits allow 500 reads per second.
 - Resource changes allow 6,000 requests per minute, and X (Twitter) actions allow 120.
@@ -241,9 +243,9 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Replace discontinued TwitterAPI.io scripts and editor workflows with `Search X Posts`, `Look Up X Profile`, and the hosted `https://xquik.com/mcp` server.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, retries, failed requests, duplicates, and filtered rows cost 0 credits.
+Empty calls, failed requests, duplicates, and filtered rows cost 0 credits.
 
-| Discontinued TwitterAPI.io workflow       | VS Code, Cursor & Windsurf workflow                             | Xquik REST or MCP target       |
+| Discontinued TwitterAPI.io workflow       | VS Code, Cursor, and Windsurf workflow                          | Xquik REST or MCP target       |
 | ----------------------------------------- | --------------------------------------------------------------- | ------------------------------ |
 | `GET /twitter/tweet/advanced_search`      | Run `Search X Posts` or ask your MCP agent                      | `GET /api/v1/x/tweets/search`  |
 | `GET /twitter/user/info`                  | Run `Look Up X Profile` or ask your MCP agent                   | `GET /api/v1/x/users/{id}`     |
@@ -289,12 +291,12 @@ This VS Code extension calls Xquik's X (Twitter) REST API, not the official API.
 
 ## More Xquik tools
 
-- The [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) & [X (Twitter) advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
-- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
+- The [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) and [X (Twitter) advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
+- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) and [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - The [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs).
-- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
+- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), and [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
+- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp) and [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X (Twitter) API](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
