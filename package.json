@@ -135,7 +135,7 @@
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2",
     "fast-check": "4.11.0",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "ovsx": "1.4.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
