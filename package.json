@@ -140,7 +140,7 @@
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
-    "type-coverage": "2.31.2",
+    "type-coverage": "2.31.3",
     "typescript": "7.0.2"
   },
   "overrides": {
